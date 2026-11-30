@@ -16,9 +16,9 @@ export class InfraStack extends cdk.Stack {
       subnetConfiguration: [
         {
           subnetType: ec2.SubnetType.PUBLIC,
-          name: 'public subnet'
-        }
-      ]
+          name: 'public subnet',
+        },
+      ],
     };
 
     const vpc = new ec2.Vpc(this, 'vpc', ec2Props);
@@ -26,23 +26,28 @@ export class InfraStack extends cdk.Stack {
       vpc,
     });
 
-    const webService = new ApplicationLoadBalancedFargateService(this, 'webService', {
-      cluster,
-      taskSubnets: {
-        subnetType: ec2.SubnetType.PUBLIC
+    const webService = new ApplicationLoadBalancedFargateService(
+      this,
+      'webService',
+      {
+        cluster,
+        taskSubnets: {
+          subnetType: ec2.SubnetType.PUBLIC,
+        },
+        assignPublicIp: true,
+        desiredCount: 1,
+        cpu: 256,
+        memoryLimitMiB: 512,
+        taskImageOptions: {
+          image: ecs.ContainerImage.fromAsset(
+            path.resolve(__dirname, '../../'),
+          ),
+          containerPort: PORT,
+          environment: {
+            PORT: PORT.toString(),
+          },
+        },
       },
-      assignPublicIp: true,
-      desiredCount: 1,
-      cpu: 256,
-      memoryLimitMiB: 512,
-      taskImageOptions: {
-        image: ecs.ContainerImage.fromAsset(path.resolve(__dirname, '../../')),
-        containerPort: PORT,
-        environment: {
-          PORT: PORT.toString()
-        }
-      },
-    })
-
+    );
   }
 }
