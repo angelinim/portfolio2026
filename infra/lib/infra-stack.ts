@@ -28,6 +28,11 @@ export class InfraStack extends cdk.Stack {
       vpc,
     });
 
+    const myLogGroup: LogGroup = new LogGroup(this, 'Logger', {
+      retention: RetentionDays.ONE_WEEK,
+      removalPolicy: cdk.RemovalPolicy.DESTROY,
+    });
+
     const webService = new ApplicationLoadBalancedFargateService(
       this,
       'webService',
@@ -49,6 +54,10 @@ export class InfraStack extends cdk.Stack {
           environment: {
             PORT: PORT.toString(),
           },
+          logDriver: ecs.LogDrivers.awsLogs({
+            logGroup: myLogGroup,
+            streamPrefix: 'applicationLogger',
+          }),
         },
         circuitBreaker: {
           enable: true,
@@ -68,15 +77,6 @@ export class InfraStack extends cdk.Stack {
       'deregistration_delay.timeout_seconds',
       '30',
     );
-
-    const myLogGroup: LogGroup = new LogGroup(this, 'Logger', {
-      retention: RetentionDays.ONE_WEEK,
-      removalPolicy: cdk.RemovalPolicy.DESTROY,
-    });
-    ecs.LogDrivers.awsLogs({
-      logGroup: myLogGroup,
-      streamPrefix: 'applicationLogs',
-    });
 
     const cfnTaskDef = webService.taskDefinition.node
       .defaultChild as ecs.CfnTaskDefinition;
