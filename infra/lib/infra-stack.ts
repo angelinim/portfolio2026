@@ -77,5 +77,12 @@ export class InfraStack extends cdk.Stack {
       logGroup: myLogGroup,
       streamPrefix: 'applicationLogs',
     });
+
+    const cfnTaskDef = webService.taskDefinition.node
+      .defaultChild as ecs.CfnTaskDefinition;
+    cfnTaskDef.addPropertyOverride(
+      'ContainerDefinitions.0.LinuxParameters.InitProcessEnabled',
+      true,
+    );
   }
 }
