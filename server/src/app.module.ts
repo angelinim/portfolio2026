@@ -14,16 +14,18 @@ import * as joi from 'joi';
     ConfigModule.forRoot({
       isGlobal: true,
       validationSchema: joi.object({
-        libraryOptions: {
-          allowUnknown: false,
-          abortEarly: true,
-        },
-        PORT: joi.number().port(),
+        PORT: joi.number().port().default(3000),
         NODE_ENV: joi
           .valid('production', 'development', 'test')
           .default('development'),
         CLIENT_DIST_PATH: joi.string().optional(),
       }),
+      validationOptions: {
+        libraryOptions: {
+          allowUnknown: true,
+          abortEarly: false,
+        },
+      },
     }),
     ProjectsModule,
     ServeStaticModule.forRootAsync({
