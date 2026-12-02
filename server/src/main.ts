@@ -8,6 +8,6 @@ async function bootstrap() {
   const config = app.get(ConfigService);
   configureApp(app);
   app.enableShutdownHooks();
-  await app.listen(+config.get('PORT') || 3000);
+  await app.listen(+config.get('PORT'));
 }
 void bootstrap();
