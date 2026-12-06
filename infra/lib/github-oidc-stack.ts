@@ -13,22 +13,24 @@ export class GithubOidcStack extends cdk.Stack {
 
     const githubPrinciple = new iam.OpenIdConnectPrincipal(oidc, {
       StringEquals: {
-      'token.actions.githubusercontent.com:aud': 'sts.amazonaws.com',
-      'token.actions.githubusercontent.com:sub':
-        'repo:angelinim/portfolio2026:ref:refs/heads/main',
-      }
+        'token.actions.githubusercontent.com:aud': 'sts.amazonaws.com',
+        'token.actions.githubusercontent.com:sub':
+          'repo:angelinim/portfolio2026:ref:refs/heads/main',
+      },
     });
 
     const role = new iam.Role(this, 'iam role', {
-      assumedBy: githubPrinciple ,
+      assumedBy: githubPrinciple,
     });
-    role.addToPolicy(new iam.PolicyStatement({
-      actions: ['sts:AssumeRole'],
-      resources: [`arn:aws:iam::${this.account}:role/cdk-hnb659fds-*`],
-    }));
+    role.addToPolicy(
+      new iam.PolicyStatement({
+        actions: ['sts:AssumeRole'],
+        resources: [`arn:aws:iam::${this.account}:role/cdk-hnb659fds-*`],
+      }),
+    );
 
     new cdk.CfnOutput(this, 'DeployRoleArn', {
-      value: role.roleArn
+      value: role.roleArn,
     });
   }
 }
