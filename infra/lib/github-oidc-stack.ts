@@ -15,7 +15,7 @@ export class GithubOidcStack extends cdk.Stack {
       StringEquals: {
         'token.actions.githubusercontent.com:aud': 'sts.amazonaws.com',
         'token.actions.githubusercontent.com:sub':
-          'repo:angelinim/portfolio2026:ref:refs/heads/main',
+          'repo:angelinim@50152741/portfolio2026@1428958558:ref:refs/heads/main',
       },
     });
 
