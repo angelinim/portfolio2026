@@ -1,0 +1,39 @@
+name: manual_deploy
+
+on:
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-24.04-arm
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          cache: 'npm'
+
+      - name: Install dependancies
+        run: npm ci
+
+      - name: Configure AWS Creds
+        uses: aws-actions/configure-aws-credentials@v6
+        with:
+          role-to-assume: ${{vars.AWS_DEPLOY_ROLE_ARN}}
+          aws-region: us-east-2
+          mask-aws-account-id: true
+
+      - name: Deploy InfraStack
+        working-directory: infra
+        run: npx cdk deploy InfraStack --require-approval never
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  cancel-in-progress: false
+  group: deploy
