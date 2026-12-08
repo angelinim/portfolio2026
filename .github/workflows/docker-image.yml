@@ -29,4 +29,14 @@ jobs:
         run: npm run check
 
       - name: Build Docker
-        run: docker build . --file Dockerfile
+        run: docker build -t test-build . --file Dockerfile
+
+      - name: Start Container
+        run: docker run -d -p 3000:3000 -e PORT=3000 test-build
+
+      - name: Container Health Check
+        run: curl localhost:3000/api/health
+
+      - name: Catch
+        if: failue()
+        run: docker logs test-build
