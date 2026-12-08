@@ -8,7 +8,7 @@ on:
 
 jobs:
   verify-and-build:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04-arm
     steps:
       - name: Checkout Code
         uses: actions/checkout@v7
@@ -32,11 +32,15 @@ jobs:
         run: docker build -t test-build . --file Dockerfile
 
       - name: Start Container
-        run: docker run -d -p 3000:3000 -e PORT=3000 test-build
+        id: startContainer
+        run: docker run -d -p 3000:3000 -e PORT=3000 --name test-container --init test-build
 
-      - name: Container Health Check
-        run: curl localhost:3000/api/health
+      - name: Container Health Check (API)
+        run: curl --fail --retry 10 --retry-delay 2 --retry-connrefused -sS localhost:3000/api/health
 
-      - name: Catch
-        if: failue()
-        run: docker logs test-build
+      - name: Container Health Check (react)
+        run: curl --fail -sS http://localhost:3000/projects
+
+      - name: Catch container failures
+        if: failure() && steps.startContainer.outcome == 'success'
+        run: docker logs test-container
