@@ -33,7 +33,7 @@ jobs:
 
       - name: Start Container
         id: startContainer
-        run: docker run -d -p 3000:3000 -e PORT=abc --name test-container --init test-build
+        run: docker run -d -p 3000:3000 -e PORT=3000 --name test-container --init test-build
 
       - name: Container Health Check (API)
         run: curl --fail --retry 10 --retry-delay 2 --retry-all-errors -sS localhost:3000/api/health
