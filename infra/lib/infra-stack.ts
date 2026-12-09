@@ -8,7 +8,11 @@ import { ApplicationLoadBalancedFargateService } from 'aws-cdk-lib/aws-ecs-patte
 import path from 'path';
 import { Platform } from 'aws-cdk-lib/aws-ecr-assets';
 import { ApplicationProtocol } from 'aws-cdk-lib/aws-elasticloadbalancingv2';
-import { Certificate, CertificateValidation } from 'aws-cdk-lib/aws-certificatemanager';
+import {
+  Certificate,
+  CertificateValidation,
+} from 'aws-cdk-lib/aws-certificatemanager';
+import { LoadBalancerTarget } from 'aws-cdk-lib/aws-route53-targets';
 
 const PORT = 3000;
 
@@ -38,7 +42,7 @@ export class InfraStack extends cdk.Stack {
 
     const hz = r53.HostedZone.fromHostedZoneAttributes(this, 'hostedZone', {
       hostedZoneId: 'Z098634122CMH5NQ0ESJX',
-      zoneName: 'angelinim.dev'
+      zoneName: 'angelinim.dev',
     });
 
     const cert = new Certificate(this, 'cert', {
@@ -96,6 +100,13 @@ export class InfraStack extends cdk.Stack {
       'deregistration_delay.timeout_seconds',
       '30',
     );
+    const Arec = new r53.ARecord(this, 'wwwRecord', {
+      zone: hz,
+      recordName: 'www',
+      target: r53.RecordTarget.fromAlias(
+        new LoadBalancerTarget(webService.loadBalancer),
+      ),
+    });
 
     const cfnTaskDef = webService.taskDefinition.node
       .defaultChild as ecs.CfnTaskDefinition;
