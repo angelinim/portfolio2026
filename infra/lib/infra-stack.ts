@@ -100,7 +100,8 @@ export class InfraStack extends cdk.Stack {
       'deregistration_delay.timeout_seconds',
       '30',
     );
-    const Arec = new r53.ARecord(this, 'wwwRecord', {
+
+    new r53.ARecord(this, 'wwwRecord', {
       zone: hz,
       recordName: 'www',
       target: r53.RecordTarget.fromAlias(
