@@ -49,7 +49,7 @@ export class InfraStack extends cdk.Stack {
 
     const cert = new Certificate(this, 'cert', {
       domainName: myDomain,
-      subjectAlternativeNames: [myDomain],
+      subjectAlternativeNames: [`www.${myDomain}`],
       validation: CertificateValidation.fromDns(hz),
     });
 
