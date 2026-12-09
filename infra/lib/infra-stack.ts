@@ -15,6 +15,8 @@ import {
 import { LoadBalancerTarget } from 'aws-cdk-lib/aws-route53-targets';
 
 const PORT = 3000;
+const myDomain = 'angelinim.dev';
+const HzId = 'Z098634122CMH5NQ0ESJX';
 
 export class InfraStack extends cdk.Stack {
   constructor(scope: Construct, id: string, props?: cdk.StackProps) {
@@ -41,13 +43,13 @@ export class InfraStack extends cdk.Stack {
     });
 
     const hz = r53.HostedZone.fromHostedZoneAttributes(this, 'hostedZone', {
-      hostedZoneId: 'Z098634122CMH5NQ0ESJX',
-      zoneName: 'angelinim.dev',
+      hostedZoneId: HzId,
+      zoneName: myDomain,
     });
 
     const cert = new Certificate(this, 'cert', {
-      domainName: 'angelinim.dev',
-      subjectAlternativeNames: ['www.angelinim.dev'],
+      domainName: myDomain,
+      subjectAlternativeNames: [myDomain],
       validation: CertificateValidation.fromDns(hz),
     });
 
