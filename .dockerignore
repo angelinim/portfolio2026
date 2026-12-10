@@ -38,3 +38,4 @@ README.md
 **/.DS_Store
 **/cdk.out
 /infra
+.github
