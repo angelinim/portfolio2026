@@ -1,10 +1,14 @@
-name: manual_deploy
+name: deploy
 
 on:
   workflow_dispatch:
+  workflow_call:
 
 jobs:
   deploy:
+    concurrency:
+      cancel-in-progress: false
+      group: deploy
     runs-on: ubuntu-24.04-arm
     steps:
       - name: Checkout code
@@ -33,7 +37,3 @@ jobs:
 permissions:
   contents: read
   id-token: write
-
-concurrency:
-  cancel-in-progress: false
-  group: deploy
