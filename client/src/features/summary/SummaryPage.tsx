@@ -3,9 +3,9 @@ import { PageTitle } from '../../components/PageTitle';
 import './summaryPage.css';
 
 const fetchInfo = [
-  { label: 'Role', value: 'Software Developer' },
-  { label: 'Location', value: 'Toronto, On' },
-  { label: 'Focus', value: 'backend services' },
+  { label: 'Role', value: 'Senior Software Developer' },
+  { label: 'Location', value: 'Toronto, ON' },
+  { label: 'Focus', value: 'Backend Services' },
   { label: 'Status', value: 'Available for work' },
 ];
 
@@ -27,18 +27,18 @@ export const SummaryPage = () => (
         <div className="summary-text">
           <h3 className="summary-name">Michael Angelini</h3>
           <p>
-            <strong className="a-string">Software Developer</strong> with
-            experience building production systems across automation,
-            networking, and backend services in startup and enterprise
-            environments. Most recently contributed at a manufacturing startup,
-            engineering production-line automation, device-to-cloud
-            communication via <span className="a-keyword">MQTT</span>, and{' '}
-            <span className="a-keyword">scalable cloud APIs</span> to improve
-            throughput and system reliability. Brings a strong foundation in{' '}
+            <strong className="a-string">Senior Software Developer </strong>with
+            6 years of experience building production systems across{' '}
             <span className="a-keyword">
-              requirements engineering, critical thinking, and problem solving
+              backend services, networking, and industrial automation
             </span>
-            .
+            . Proven track record in startup and enterprise environments. Most
+            recently architecting{' '}
+            <span className="a-keyword">
+              MQTT device-to-cloud communication, scalable cloud APIs, and
+              production-line automation
+            </span>{' '}
+            to maximize throughput and system reliability.
           </p>
 
           <section className="summary-fetch">
