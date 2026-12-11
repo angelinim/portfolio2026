@@ -6,7 +6,7 @@ const contacts = [
   {
     label: 'Github',
     target: 'github.com/angelinim',
-    href: 'https://github.com/angelinim/portfolio2026',
+    href: 'https://github.com/angelinim',
   },
   {
     label: 'LinkedIn',
