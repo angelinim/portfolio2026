@@ -27,12 +27,18 @@ export const SummaryPage = () => (
         <div className="summary-text">
           <h3 className="summary-name">Michael Angelini</h3>
           <p>
-            <strong className='a-string'>Senior Software Developer </strong>with
-            6 years of experience building production systems across <span className="a-keyword">backend services,
-            networking, and industrial automation</span>. Proven track record in startup and
-            enterprise environments. Most recently architecting <span className="a-keyword">MQTT device-to-cloud communication,
-            scalable cloud APIs, and production-line automation</span> to
-            maximize throughput and system reliability.
+            <strong className="a-string">Senior Software Developer </strong>with
+            6 years of experience building production systems across{' '}
+            <span className="a-keyword">
+              backend services, networking, and industrial automation
+            </span>
+            . Proven track record in startup and enterprise environments. Most
+            recently architecting{' '}
+            <span className="a-keyword">
+              MQTT device-to-cloud communication, scalable cloud APIs, and
+              production-line automation
+            </span>{' '}
+            to maximize throughput and system reliability.
           </p>
 
           <section className="summary-fetch">
