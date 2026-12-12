@@ -3,13 +3,13 @@
   /* Editor & UI Colors */
   --bg-tui: #1f212a;
   --bg-darker: #16181e;
-  --fg-tui: #a6accd;
+  --fg-tui: #e1e5fa;
   --fg-muted: #767c9d;
   --border-dim: #3a475c;
   --selection: #343e52;
 
   /* Watercolor Syntax Tokens */
-  --token-keyword: #ecdcfc;
+  --token-keyword: #bbb3f5;
   --token-string: #97dbe2;
   --token-number: #85a6c8;
   --token-comment: #47769a;
