@@ -1,0 +1,23 @@
+
+.crt {
+    text-shadow: 0 0 2px currentColor;
+}
+
+.crt::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 2;
+    background: repeating-linear-gradient(rgba(18, 16, 16, 0.01) 0px, rgba(0, 0, 0, 0.1) 2px, rgba(0, 0, 0, 0.23) 3px),
+    repeating-linear-gradient(90deg, rgba(255, 20, 20, 0.05) 0px, rgba(20, 215, 20, 0.04) 1px, rgba(20, 20, 255, 0.05) 2px);
+}
+/*
+.crt::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 2;
+    background:
+}*/
