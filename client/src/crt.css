@@ -1,6 +1,6 @@
 
 .crt {
-    text-shadow: 0 0 2px currentColor;
+    text-shadow: 0 0 12px color-mix(in srgb, currentColor 60%, transparent);
 }
 
 .crt::after {
