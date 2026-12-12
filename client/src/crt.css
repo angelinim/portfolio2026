@@ -56,3 +56,9 @@ html::before {
     transform: translateY(100vh);
   }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  html::before {
+    animation: none;
+  }
+}
