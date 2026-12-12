@@ -71,10 +71,10 @@ export const SummaryPage = () => (
 
         {/* Placeholder until the real photo is added to client/public/ */}
         <div className="summary-photo">
-          <img
+          {/*<img
             src="/summary-photo-placeholder.svg"
             alt="Photo of Michael Angelini"
-          />
+          />*/}
         </div>
       </div>
     </Panel>
