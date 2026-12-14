@@ -7,7 +7,7 @@
 
 @media (width < 580px) {
   .tui-tabs::before {
-    content: '\2039';
+    content: '\2039' / '';
     color: var(--token-number);
     background-color: var(--selection);
     position: absolute;
@@ -22,7 +22,7 @@
     border-right: 1px solid var(--border-dim);
   }
   .tui-tabs::after {
-    content: '\203A';
+    content: '\203A' / '';
     color: var(--token-number);
     background-color: var(--selection);
     position: absolute;
