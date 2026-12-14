@@ -5,6 +5,41 @@
   scrollbar-color: var(--border-dim) transparent;
 }
 
+@media (width < 580px) {
+    .tui-tabs::before {
+        content: '\2039';
+        color: var(--token-number);
+        background-color: var(--selection);
+        position: absolute;
+        z-index: 1;
+        left: -1px;
+        top: 0;
+        bottom:0;
+        display: flex;
+        align-items: center;
+        font-size: 1.75rem;
+        line-height: 1;
+        border-right: 1px solid var(--border-dim);
+    }
+    .tui-tabs::after {
+        content: '\203A';
+        color: var(--token-number);
+        background-color: var(--selection);
+        position: absolute;
+        z-index: 1;
+        right: -1px;
+        top: 0;
+        bottom:0;
+        display: flex;
+        align-items: center;
+        font-size: 1.75rem;
+        line-height: 1;
+        border-left: 1px solid var(--border-dim);
+    }
+}
+
+
+
 .tui-tab {
   padding: 8px 3ch;
   color: var(--token-comment);
