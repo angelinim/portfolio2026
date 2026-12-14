@@ -32,6 +32,10 @@
   box-shadow: inset 0 0 60px 10px rgba(0, 0, 0, 0.5);
 }
 
+.crt button {
+  text-shadow: inherit;
+}
+
 html::before {
   content: '';
   position: fixed;
