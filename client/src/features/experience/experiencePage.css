@@ -121,10 +121,6 @@
   color: var(--token-string);
 }
 
-.collapse-button:hover {
-  color: var(--fg-tui);
-}
-
 .collapse-button::before {
     content: '[';
     left: 0;
