@@ -122,16 +122,16 @@
 }
 
 .collapse-button::before {
-    content: '[';
-    margin-right: 2ch;
-    display: flex;
-    align-items: center;
+  content: '[';
+  margin-right: 2ch;
+  display: flex;
+  align-items: center;
 }
 
 .collapse-button::after {
-    content: ']';
-    display: flex;
-    align-items: center;
+  content: ']';
+  display: flex;
+  align-items: center;
 }
 
 .collapse-arrow {
