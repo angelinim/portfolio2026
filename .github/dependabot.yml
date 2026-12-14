@@ -1,0 +1,49 @@
+# Dependabot version updates: opens PRs for newer dependency versions.
+# Security updates are turned on separately in Settings → Code security.
+# Every merge to main deploys, so review these PRs like any other.
+version: 2
+updates:
+  # All four workspaces share one root package-lock.json, so the root is enough
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    # Wait a week after a release before suggesting it (time for broken or
+    # malicious releases to be caught and pulled)
+    cooldown:
+      default-days: 7
+    open-pull-requests-limit: 5
+    groups:
+      # Minor and patch updates in one PR; majors still come one per PR
+      npm-minor-and-patch:
+        update-types: [minor, patch]
+    ignore:
+      # Pinned to Node 24 through the root `overrides`; upgrade Node on purpose
+      - dependency-name: '@types/node'
+        update-types: ['version-update:semver-major']
+
+  # Actions used in .github/workflows
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    cooldown:
+      default-days: 7
+    groups:
+      github-actions:
+        patterns: ['*']
+
+  # The node base image in the Dockerfile
+  - package-ecosystem: docker
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    cooldown:
+      default-days: 7
+    ignore:
+      # Stay on Node 24 (matches setup-node and @types/node); upgrade on purpose
+      - dependency-name: node
+        update-types: ['version-update:semver-major']
