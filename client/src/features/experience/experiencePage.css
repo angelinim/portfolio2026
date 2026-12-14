@@ -123,7 +123,7 @@
 
 .collapse-button::before {
     content: '[';
-    margin-right: 1rem;
+    margin-right: 2ch;
     display: flex;
     align-items: center;
 }
@@ -137,7 +137,7 @@
 .collapse-arrow {
   color: var(--token-comment);
   margin-left: auto;
-  margin-right: 1rem;
+  margin-right: 3ch;
   display: flex;
   align-items: center;
 }
