@@ -37,7 +37,7 @@ export const ExperiencePage = () => {
             aria-controls="company-list"
           >
             <span className="collapse-arrow" aria-hidden="true">
-              {isListOpen ? '▲' : '▼'}
+              {isListOpen ? '▲ ' : '▼ '}
             </span>
             {jobInfo?.organization}
           </button>

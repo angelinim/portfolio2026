@@ -125,9 +125,21 @@
   color: var(--fg-tui);
 }
 
+.collapse-button::before {
+    content: '[';
+    left: 0;
+}
+
+.collapse-button::after {
+    content: ']';
+    position: absolute;
+    right: 1rem;
+}
+
 .collapse-arrow {
   color: var(--token-comment);
   margin-right: 1ch;
+  margin-left: 1ch;
 }
 
 /* Narrow screens: company panel stacks above the details at full width,
