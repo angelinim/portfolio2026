@@ -36,10 +36,10 @@ export const ExperiencePage = () => {
             aria-expanded={isListOpen}
             aria-controls="company-list"
           >
+            {jobInfo?.organization}
             <span className="collapse-arrow" aria-hidden="true">
               {isListOpen ? '▲ ' : '▼ '}
             </span>
-            {jobInfo?.organization}
           </button>
           <ul className="company-list" id="company-list">
             {experienceList.map((companyInfo: Experience) => {
